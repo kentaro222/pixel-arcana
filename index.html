@@ -7,7 +7,7 @@
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="./manifest.json">
-<title>PIXEL ARCANA v2.0</title>
+<title>PIXEL ARCANA</title>
 <style>
 :root {
   color-scheme: dark;
@@ -45,7 +45,7 @@ button:disabled { cursor: default; opacity: .48; }
 .site-header { border-bottom: 1px solid var(--line); background: #171429e8; }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .wordmark { display: inline-flex; align-items: baseline; gap: .45em; color: inherit; text-decoration: none; font-size: 1.25rem; font-weight: 800; letter-spacing: .12em; white-space: nowrap; }
-.wordmark .version { color: var(--muted); font-size: .55em; letter-spacing: .02em; }
+
 nav { display: flex; gap: 8px; }
 nav a { padding: 8px 15px; text-decoration: none; white-space: nowrap; border-radius: 6px; color: var(--muted); font-size: .875rem; font-weight: 650; }
 nav a[aria-current="page"], nav a:hover { color: var(--ink); background: var(--selected); }
@@ -102,21 +102,13 @@ fieldset { min-inline-size: 0; padding: 0; margin: 0 0 18px; border: 0; }
 .card::before { content: ""; pointer-events: none; position: absolute; inset: 5px; border: 1px solid var(--card-trim); border-radius: 6px; }
 .card-face { --card-trim: #d9cde3; justify-content: space-between; color: #231b32; background: var(--art-paper); }
 .card-face:hover { --card-trim: #a98abc; border-color: #bf9ad7; }
-@media (prefers-reduced-motion: no-preference) {
-  .card-reveal { animation: card-reveal 360ms ease-out backwards; }
-  .slot:nth-child(2) .card-reveal { animation-delay: 55ms; }
-  .slot:nth-child(3) .card-reveal { animation-delay: 110ms; }
-  @keyframes card-reveal {
-    from { transform: perspective(540px) rotateY(-72deg); box-shadow: 0 0 20px #debbff70; }
-    to { transform: none; }
-  }
-}
+
 .card-no { font-size: .77rem; font-weight: 700; line-height: 1.3; color: #654971; letter-spacing: .07em; }
 .card-name { font-size: clamp(.72rem, 1.75vw, 1rem); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .card-en { font-size: .62rem; line-height: 1.15; color: #655773; margin-top: 4px; }
 .card-back { --card-trim: #e7b79955; justify-content: center; overflow: hidden; color: var(--accent); background: repeating-linear-gradient(135deg, #f6d7c709 0 1px, transparent 1px 9px), linear-gradient(150deg, #46365c, #2a2340); }
 .card-back::after { content: ""; position: absolute; inset: 10px; border: 1px dotted #e7b79966; border-radius: 4px; }
-.back-glyph { display: grid; place-items: center; width: 46%; aspect-ratio: 1; border: 1px solid #d7aa97a9; border-radius: 50%; box-shadow: 0 0 0 5px #d7aa9718; font-size: clamp(1rem, 3vw, 1.8rem); }
+
 .orientation { display: block; min-block-size: 1lh; margin-top: 8px; font-size: .8rem; color: #e8cce0; }
 .orientation.is-reversed { color: #ffca9d; }
 .table-note { text-align: center; margin-top: 22px; font-size: .83rem; color: #ead1e0; }
@@ -171,18 +163,50 @@ dialog::backdrop { background: #100c1dc2; }
   .guide-examples { grid-template-columns: 1fr; }
 }
 @media (max-width: 470px) {
-  .header-inner { flex-wrap: wrap; justify-content: center; padding-block: 12px 8px; gap: 8px; }
-  .wordmark { justify-content: center; width: 100%; font-size: 1rem; }
+
   nav a { padding: 5px 12px; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   dialog { padding: 18px; }
+}
+.wordmark::before {content:"";width:20px;height:20px;align-self:center;background:var(--accent);clip-path:polygon(44% 0,56% 0,56% 24%,72% 24%,72% 41%,100% 41%,100% 59%,72% 59%,72% 76%,56% 76%,56% 100%,44% 100%,44% 76%,28% 76%,28% 59%,0 59%,0 41%,28% 41%,28% 24%,44% 24%)}
+fieldset:disabled .choice,.reverse:has(:disabled){cursor:default}
+fieldset:disabled .choice input:not(:checked)+span {opacity:.55}
+.controls{justify-content:center}
+.slot{perspective:850px}
+.slot:only-child{width:min(43vw,190px)}
+.turn{position:relative;aspect-ratio:.66;transform-style:preserve-3d}
+.turn>.card{position:absolute;inset:0;height:100%;min-height:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.turn>.card-back{transform:rotateY(180deg)}
+.card canvas{min-height:0;object-fit:contain}
+.card-back svg{width:76%;height:85%}
+.spread[aria-busy="true"] .orientation,.table:has([aria-busy="true"]) .table-note{visibility:hidden}
+body:has(dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .deal{animation:deal .72s cubic-bezier(.2,.67,.31,1) var(--delay) both}
+ .collect{animation:collect .33s ease-in both}
+ @keyframes deal{
+  0%{transform:translateX(var(--shift)) rotateZ(-5deg) rotateY(180deg)}
+  31%{transform:translateY(-3%) rotateY(180deg)}
+  65%{transform:translateY(-6%) rotateY(74deg) scale(1.035)}
+  91%{transform:translateY(1%) rotateY(0)}
+  100%{transform:none}
+ }
+ @keyframes collect{to{transform:translateX(var(--shift)) rotateY(180deg) scale(.94)}}
+}
+@media(max-width:560px){
+ .header-inner{flex-wrap:wrap;justify-content:center;padding-block:12px 8px;gap:8px}
+ .wordmark{justify-content:center;width:100%;font-size:1rem}
+ .spread .card{padding:7px 3px}
+ .spread .card-name{font-size:clamp(9px,2.75vw,13px)}
+ .slot:only-child .card-name{font-size:15px}
+ .spread .card::before{inset:3px}
 }
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="wordmark" href="#draw">PIXEL ARCANA <small class="version">v2.0</small></a>
+    <a class="wordmark" href="#draw">PIXEL ARCANA</a>
     <nav aria-label="メイン">
       <a href="#draw" aria-current="page">占う</a>
       <a href="#library">カード図鑑</a>
@@ -211,11 +235,11 @@ dialog::backdrop { background: #100c1dc2; }
       </form>
       <div class="table" aria-label="占い結果">
         <h2 class="board-title">
-          <span class="board-title-empty">カードを引くとここに並びます</span>
-          <span class="board-title-result">あなたが引いたカード</span>
+          <span class="board-title-empty">カードを引いてみましょう</span>
+          <span class="board-title-result">引いたカード</span>
         </h2>
         <div class="spread" id="spread"></div>
-        <p class="table-note">カードをタップすると詳しい意味が開きます。</p>
+        <p class="table-note">カードを選ぶと、その向きの意味を読めます。</p>
         <span class="sr-only" id="announcement" role="status"></span>
       </div>
     </div>
@@ -227,42 +251,45 @@ dialog::backdrop { background: #100c1dc2; }
   <section id="library" aria-labelledby="library-title" hidden>
     <div class="intro">
       <h1 id="library-title">カード図鑑</h1>
-      <p>大アルカナ22枚。カードを選ぶと正位置と逆位置の意味を読めます。</p>
+      <p>大アルカナ22枚。カードを選ぶと、正位置と逆位置の意味を見比べられます。</p>
     </div>
     <div class="gallery" id="gallery"></div>
   </section>
   <section id="guide" aria-labelledby="guide-title" hidden>
     <div class="intro">
-      <h1 id="guide-title">ガイド</h1>
-      <p>占いたいことをひとつ思い浮かべて、カードを引いてみましょう。「気になる人を食事に誘おうか？」「今の職場に残るか、転職活動を始めるか？」のように、いま迷っていることをそのまま問いにできます。「今日はどんな一日になりそう？」と、今日の運勢を占うのもいいですね。</p>
-      <p>枚数を選んで「カードを引く」を押します。結果が出たら「カードのキーワードを見る」を開き、気になる言葉を今回の問いに重ねてみましょう。詳しい意味は、カードをタップすると読めます。次に引くときは「リセット」を押します。</p>
+      <h1 id="guide-title">タロットの楽しみ方</h1>
+      <p>使うのは「愚者」から「世界」までの大アルカナ22枚です。気になることをひとつ思い浮かべてみましょう。問いを決めずに、今日の一枚を引いてもかまいません。</p>
+      <p>「占う」で枚数を選び、「カードを引く」を押します。まずは絵を眺めてみてください。読み方に迷ったら「カードのキーワードを見る」を開き、気になった言葉を問いに重ねてみましょう。</p>
+      <p>カードを選ぶと詳しい意味が開きます。保存が有効なブラウザでは、最後に引いたカードが残ります。次に引くときや設定を変えるときは「リセット」を押してください。</p>
     </div>
     <div class="guide-content">
       <article>
         <h2>1枚引き</h2>
-        <p>ひとつの問いについて考えたいときや、今日の運勢を占いたいときに向いています。</p>
+        <p>一枚の絵から、どんな場面や気持ちが浮かびますか？</p>
         <div class="guide-examples">
           <section class="guide-example">
-            <h3>恋愛の問い「気になる人を、今週末ふたりで食事に誘おうか？」</h3>
+            <h3>今週末、気になる人を食事に誘おうか？</h3>
             <div class="guide-card-row">
               <div data-guide-card="恋人"></div>
-              <p>出たカードは <strong>恋人</strong>。キーワードは「つながり・選択・価値観」です。今回は「選択」が気になりました。もう少し話してみたい気持ちがあるので、今週末の食事に誘ってみます。「土曜、よかったらごはん行かない？」くらいなら、自分の気持ちを伝えつつ、相手も都合に合わせて返事ができそうです。</p>
+              <p><strong>恋人</strong>の「選択」が気になりました。私が望んでいるのは、もう少しふたりで話すこと。「土曜、よかったらごはん行かない？」と声をかけてみようかな。
+</p>
             </div>
           </section>
           <section class="guide-example">
-            <h3>今日の運勢「今日はどんな一日になりそう？」</h3>
+            <h3>今日はどんな一日になりそう？</h3>
             <div class="guide-card-row">
               <div data-guide-card="太陽"></div>
-              <p>出たカードは <strong>太陽</strong>。キーワードは「喜び・明るさ・活力」です。「喜び」から、今日はうれしかったことを誰かと分かち合える日になりそう、と読みました。いいことがあったら、帰り道に友だちにメッセージを送ってみようかな。</p>
+              <p><strong>太陽</strong>から浮かんだのは、誰かと一緒に喜ぶ場面。いいことがあったら、帰り道に友だちに知らせたくなりそうです。
+</p>
             </div>
           </section>
         </div>
       </article>
       <article>
         <h2>3枚引き</h2>
-        <p>引く前に、3枚それぞれの役割を決めます。判断に迷っているときは「状況・課題・助言」、これまでの流れと先の見通しを考えたいときは「過去・現在・未来」として読めます。</p>
+        <p>左から「過去・現在・未来」のように、引く前にそれぞれの役割を決めておく方法があります。ここでは「状況・課題・助言」として読んでみます。</p>
         <section class="guide-example">
-          <h3>仕事の問い「今の職場に残るか、転職活動を始めるか？」</h3>
+          <h3>今の職場に残る？　転職活動を始める？</h3>
           <ol class="guide-steps">
             <li>
               <strong>状況｜皇帝「安定」</strong>
@@ -286,18 +313,21 @@ dialog::backdrop { background: #100c1dc2; }
               </div>
             </li>
           </ol>
-          <p>この3枚から、今の職場で働きながら、転職活動の準備を始めると読みました。</p>
+          <p>こうして並べると、今の職場で働きながら次の仕事を探す、という選択肢が見えてきました。</p>
         </section>
       </article>
       <article>
         <h2>逆位置</h2>
-        <p>初期設定では正位置だけで引きます。「逆位置も含める」をオンにすると、次に引くカードは、1枚ごとに正位置・逆位置が半々の確率で出ます。</p>
+        <p>絵が上下逆に出たカードを「逆位置」と呼びます。最初は正位置だけで引く設定です。「逆位置も含める」を選ぶと、各カードは半々の確率で正位置か逆位置になります。</p>
         <div class="guide-card-row guide-example">
           <div data-guide-card="戦車" data-reversed></div>
-          <p>逆位置が出たら、その向きのキーワードを読みます。たとえば「転職活動を始めるか？」という問いで <strong>戦車の逆位置</strong>が出て、「焦り」が気になったら、「急いで応募先を決める前に、希望する条件をひとつ書き出してみよう」と読めます。</p>
+          <p>さっきの転職の問いで<strong>戦車の逆位置</strong>を引いたとします。「焦り」という言葉から、応募先を急いで決めようとしていたことに気づきました。まずは、次の職場に望むことをひとつ書き出してみようかな。
+</p>
         </div>
       </article>
     </div>
+    <p style="margin-top:20px">ここで紹介した読み方は一例です。自分の目に留まったものを、自由に読み取ってみてください。</p>
+    <a href="#draw" style="color:var(--accent);display:inline-block;padding:14px 0">占う画面へ戻る</a>
   </section>
 </main>
 <dialog id="card-detail" aria-labelledby="detail-title">
@@ -481,7 +511,7 @@ const storageNote = document.getElementById("storage-note");
 let state = { includeReversed: false, result: null };
 let count = 1;
 const sprite = new Image();
-sprite.src = "./arcana-sheet.png";
+
 
 function make(tag, className, content) {
   const element = document.createElement(tag);
@@ -490,17 +520,64 @@ function make(tag, className, content) {
   return element;
 }
 
-function artwork(id, flipped) {
-  const canvas = make("canvas", flipped ? "is-reversed" : "");
-  canvas.width = 64;
-  canvas.height = 64;
-  canvas.setAttribute("aria-hidden", "true");
-  function paint() {
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(sprite, id * 64, 0, 64, 64, 0, 0, 64, 64);
+// Compact pixel emblems for standalone use, in major arcana order.
+const emblems = [
+  "         xx/       xxyx/      xyyx/  xxxxyyx/ xrrrxnx/xrrrrnx/xyrnyx/ xnnx/  xx/ xx/x",
+  "      y/     yyy/      y/  y      xx/        xrx/       xrx/      xyx/     xyx/    xnx/   xnx/  xnx/ xxx",
+  "     y/   yyyyy/     y/ xxx   xxx/xbbbx xbbbx/xbwwbxbwwbx/xbwwbxbwwbx/xbwwbxbwwbx/xbwwbxbwwbx/xbbbbxbbbbx/ xxxxxxxxx",
+  "     r/    ryr/ r   r   r/ryr  y  ryr/ r yyyyy r/ xyyryryyx/  xyyyyyx/  xrrrrrx/  xyyyyyx/   xxxxx",
+  "    xxx/   xyyyx/ x  xyx  x/ xyxxyxxyx/xxyyyyyyyxx/xyyryyyryyx/ xyyyyyyyx/  xyyyyyx/  xnnnnnx/  xyyyyyx/   xxxxx",
+  "    xyx/  xxxyxxx/  xyyyyyx/  xxxyxxx/    xyx/ xxxxxxxx/ xyyyyyyx/ xxxxyxxx/    xyx/    xyx/   xyyyx/    xxx",
+  " xx     xx/xrrx   xrrx/xrrrxxxrrrx/xrwrrrrrrrx/xrrrrrrrrrx/ xrrrrrrrx/  xrrrrrx/   xrrrx/    xrx/     x",
+  "    xyx/   xyyyx/ xxxxxxxx/ xbbbbbbx/ xwwwwwwx/ xbbbbbbx/ xyyyyyyx/xxxxxxxxxx/xryx  xyrx/xxxx  xxxx",
+  " xxx   xxx/xrrrxxxrrrx/xryyyyyyyrx/xrynyyynyrx/xryyyyyyyrx/xryywnwyyrx/ xrwwwwwrx/  xryyyrx/   xrrrx/    xxx",
+  "   xxx/  x   x/   xxx/ xxxxxxx/xbbbbbbbx/ xyyyyyx/ xywwwyx/ xywwwyx/ xyyyyyx/xbbbbbbbx/ xxxxxxx",
+  "   xxxxx/  xyyxyyx/ xyxyxyxyx/xyyxxnxxyyx/xyyyxnxyyyx/xxnnnynnnxx/xyyyxnxyyyx/xyyxxnxxyyx/ xyxyxyxyx/  xyyxyyx/   xxxxx",
+  "     x/    xyx/xyyyyyyyyyx/ x   x   x/x x  x  x x/x x  x  x x/yyy  x  yyy/ x   x   x/     x/    xyx/  xyyyyyx",
+  "xxxxxxxxxxx/     x/    xbxx/   xbbbx/    xbx/   xrrrx/  xrrrrrx/   xrrrx/    xyx/   xyyyx/    xxx",
+  "   xxxxx/  xwwwwwx/ xwwwwwwwx/xwwnnwnnwwx/xwwnnwnnwwx/xwwwwwwwwwx/ xwwnnnwwx/  xwwwwwx/  xwnwnwx/   xxxxx",
+  " xxxxx/ xbbbx/  xyx/   x y/      b/     b b/      b/     xyyyx/      xyx/       x/      xxx",
+  "x         x/xx       xx/xrx     xrx/ xrx   xrx/ xrrxxxrrx/  xrrrrrx/  xynrnyx/   xrrrx/   xwwwx/    xxx",
+  "     yy/    yy/   yyyyy/     yy/    y/ xbxbxbx/ xbbbbbx/  xwnbx/  xbbbx/  xbwnx/  xbbbx/ xxxxxxx",
+  "     x/    xyx/    xyx/   xyyyx/ xxwwwyyxx/xyywwwyyyyx/ xxyyyyyxx/   xyyyx/    xyx/    xyx/     x",
+  "   xxxxx/  xyyyx/ xyyyx/xyyyx/xyyyx    y/xyyyx   yyy/xyyyx    y/ xyyyx/  xyyyxxxx/   xyyyyx/    xxxx",
+  "     y/ y   y   y/   xxxxx/  xyyyyyx/  xywwwyx/yyxywwwyxyy/  xywwwyx/  xyyyyyx/   xxxxx/ y   y   y/     y",
+  "         xx/        xyx/   xxx xyyx/ xxxyyxyyyx/xyyyyyyyyyx/ xxxyyxyyyx/   xxx xyyx/    x   xyx/   xyx   xx/    x",
+  "   xxxxx/  xggbbbx/ xgggbbbbx/xgggbbbgggx/xbbbbbbgggx/xbbggbbbggx/xbbgggbbbbx/ xbbggbbbx/  xbgbbbx/   xxxxx"
+];
+const palette = {x:"#352a53",n:"#514375",y:"#efb546",r:"#dc6374",w:"#fff1c6",b:"#7195dc",g:"#5bbf9b"};
+function drawEmblem(ctx,id) {
+  const lines = emblems[id].split("/");
+  const left = Math.floor((16 - Math.max(...lines.map(line=>line.length)))/2);
+  const top = Math.floor((16 - lines.length)/2);
+  lines.forEach((line,y)=>[...line].forEach((pixel,x)=>{
+    if (!palette[pixel]) return;
+    ctx.fillStyle=palette[pixel];
+    ctx.fillRect((left+x)*4,(top+y)*4,4,4);
+  }));
+  ctx.fillStyle="#b798cc";
+  for(const [x,y] of [[5,8],[54,51]]) {
+    ctx.fillRect(x-3,y,8,2);
+    ctx.fillRect(x,y-3,2,8);
   }
-  if (sprite.naturalWidth) paint();
-  else sprite.addEventListener("load", paint, { once: true });
+}
+function paint(canvas) {
+  const ctx=canvas.getContext("2d");
+  if (!ctx) return;
+  const id=Number(canvas.dataset.art);
+  ctx.clearRect(0,0,64,64);
+  if (sprite.naturalWidth>=cards.length*64 && sprite.naturalHeight>=64)
+    ctx.drawImage(sprite,id*64,0,64,64,0,0,64,64);
+  else drawEmblem(ctx,id);
+}
+sprite.addEventListener("load",()=>document.querySelectorAll("canvas[data-art]").forEach(paint));
+sprite.src="./arcana-sheet.png";
+function artwork(id,flipped) {
+  const canvas=make("canvas",flipped?"is-reversed":"");
+  canvas.dataset.art=String(id);
+  canvas.width=canvas.height=64;
+  canvas.setAttribute("aria-hidden","true");
+  paint(canvas);
   return canvas;
 }
 
@@ -519,7 +596,7 @@ function readState() {
       && result.every(card => card && Number.isInteger(card.id) && card.id >= 0
         && card.id < cards.length && typeof card.flipped === "boolean")
       && new Set(result.map(card => card.id)).size === result.length;
-    return { includeReversed: saved?.includeReversed === true, result: valid ? result : null };
+    return { includeReversed: saved?.includeReversed === true || (valid && result.some(c=>c.flipped)), result: valid ? result : null };
   } catch {
     return { includeReversed: false, result: null };
   }
@@ -592,86 +669,114 @@ function cardFace(id, flipped) {
   return card;
 }
 
+let busy=false, revision=0;
+const settings=form.querySelector("fieldset");
 function syncControls() {
-  form.elements.count.value = String(count);
-  reversed.checked = state.includeReversed;
-  const hasResult = state.result !== null;
-  drawButton.disabled = hasResult;
-  resetButton.disabled = !hasResult;
+  form.elements.count.value=String(count);
+  reversed.checked=state.includeReversed;
+  settings.disabled=reversed.disabled=drawButton.disabled=busy || !!state.result;
+  resetButton.disabled=busy || !state.result;
+  spread.inert=busy;
+  spread.setAttribute("aria-busy",String(busy));
+  resultKeywords.hidden=busy || !state.result;
 }
-
-function renderSpread({ animate = false } = {}) {
-  const result = state.result;
+function cardBack(){
+  const back=make("div","card card-back");
+  back.setAttribute("aria-hidden","true");
+  back.innerHTML=`<svg viewBox="0 0 64 96" fill="currentColor" shape-rendering="crispEdges">
+    <path d="M31 2h2v4h4v2h-4v4h-2V8h-4V6h4zM31 84h2v4h4v2h-4v4h-2v-4h-4v-2h4z"/>
+    <path d="M32 15L60 48 32 81 4 48Z" fill="none" stroke="#cb9c95"/>
+    <circle cx="32" cy="48" r="20" stroke="#ffdca9" fill="#251e40"/>
+    <path d="M35 33H27v2h-5v4h-3v6h-2v7h2v6h4v3h6v2h9v-2h5v-4h-8v-2h-5v-4h-3v-9h2v-5h6z"/>
+    <path fill="#e6c4ff" d="M39 36h2v6h4v2h4v2h-5v2h-3v6h-2v-6h-3v-2h-5v-2h5v-2h3z"/>
+    <path d="M5 9h3v3H5zM56 9h3v3h-3zM5 84h3v3H5zM56 84h3v3h-3zM12 22h2v2h-2zM50 22h2v2h-2zM12 72h2v2h-2zM50 72h2v2h-2z"/>
+  </svg>`;
+  return back;
+}
+function renderSpread(motion="") {
+  syncControls();
   spread.replaceChildren();
-  const size = result?.length ?? count;
-
-  for (let index = 0; index < size; index++) {
-    const slot = make("div", "slot");
-    const label = (index + 1) + "枚目";
-    slot.append(make("p", "slot-label", label));
-    if (result) {
-      const { id, flipped } = result[index];
-      const face = cardFace(id, flipped);
-      if (animate) face.classList.add("card-reveal");
-      slot.append(face, make("span", "orientation" + (flipped ? " is-reversed" : ""), direction(flipped)));
-    } else {
-      const back = make("div", "card card-back");
-      back.setAttribute("aria-hidden", "true");
-      back.append(make("span", "back-glyph", "✦"));
-      slot.append(back, make("span", "orientation"));
-    }
+  for(let i=0;i<count;i++){
+    const slot=make("div","slot");
+    const card=state.result?.[i];
+    const label=make("span","orientation");
+    slot.append(make("p","slot-label",(i+1)+"枚目"));
+    if(card){
+      const {id,flipped}=card;
+      const turn=make("div","turn "+motion);
+      turn.style.setProperty("--shift",((count-1)/2-i)*109+"%");
+      turn.style.setProperty("--delay",i*110+"ms");
+      turn.append(cardFace(id,flipped));
+      if(motion)turn.append(cardBack());
+      slot.append(turn);
+      label.textContent=direction(flipped);
+      if(flipped)label.classList.add("is-reversed");
+    }else slot.append(cardBack());
+    slot.append(label);
     spread.append(slot);
   }
-
-  if (!result || animate) resultKeywords.open = false;
-  resultKeywords.hidden = !result;
-  keywordList.replaceChildren(...(result ?? []).map(({ id, flipped }) => {
-    const [keywords] = meaning(id, flipped);
-    return make("li", "", `${cards[id][0]}（${direction(flipped)}）：${keywords}`);
+  resultKeywords.open=false;
+  keywordList.replaceChildren(...(state.result??[]).map(({id,flipped})=>
+    make("li","",cards[id][0]+"（"+direction(flipped)+"）　"+meaning(id,flipped)[0])));
+}
+function randomIndex(n){
+  const v=new Uint32Array(1);
+  const limit=Math.floor(2**32/n)*n;
+  do{crypto.getRandomValues(v)}while(v[0]>=limit);
+  return v[0]%n;
+}
+function drawCards(size,allowReverse){
+  const deck=cards.map((_,id)=>id);
+  return Array.from({length:size},()=>({
+    id:deck.splice(randomIndex(deck.length),1)[0],
+    flipped:allowReverse && randomIndex(2)===1
   }));
 }
-
-function resetReading() {
-  if (state.result) {
-    state.result = null;
-    saveState();
-    announcement.textContent = "結果をリセットしました。";
-  }
-  syncControls();
-  renderSpread();
+async function animateSpread(motion){
+  const token=++revision;
+  busy=true;
+  renderSpread(motion);
+  const animations=spread.getAnimations?.({subtree:true})??[];
+  let timer;
+  await Promise.race([Promise.allSettled(animations.map(a=>a.finished)),
+    new Promise(resolve=>{timer=setTimeout(resolve,1250)})]);
+  clearTimeout(timer);
+  if(token!==revision)return false;
+  busy=false;
+  return true;
 }
-
-form.addEventListener("change", event => {
-  if (event.target === reversed) {
-    state.includeReversed = reversed.checked;
+form.addEventListener("change",event=>{
+  if(busy||state.result)return;
+  if(event.target===reversed){
+    state.includeReversed=reversed.checked;
     saveState();
-  } else {
-    count = Number(form.elements.count.value);
-    if (!state.result) renderSpread();
+  }else{
+    count=Number(form.elements.count.value);
+    renderSpread();
   }
 });
-
-form.addEventListener("submit", event => {
+form.addEventListener("submit",async event=>{
   event.preventDefault();
-  if (state.result) return;
-  const deck = cards.map((_, id) => id);
-  state.result = Array.from({ length: count }, () => {
-    const index = Math.floor(Math.random() * deck.length);
-    return { id: deck.splice(index, 1)[0], flipped: state.includeReversed && Math.random() < 0.5 };
-  });
+  if(busy||state.result)return;
+  state.result=drawCards(count,state.includeReversed);
   saveState();
-  syncControls();
-  renderSpread({ animate: true });
-  announcement.textContent = "引いたカード。 " + state.result.map(card =>
-    cards[card.id][0] + "、" + direction(card.flipped)).join("。");
+  if(!await animateSpread("deal"))return;
+  renderSpread();
+  announcement.textContent="引いたカード。"+state.result.map(c=>cards[c.id][0]+"、"+direction(c.flipped)).join("。");
 });
-
-resetButton.addEventListener("click", () => {
-  resetReading();
-  drawButton.focus();
+resetButton.addEventListener("click",async()=>{
+  if(busy||!state.result)return;
+  if(!await animateSpread("collect"))return;
+  state.result=null;
+  saveState();
+  renderSpread();
+  announcement.textContent="結果をリセットしました。";
+  if(!document.getElementById("draw").hidden&&!dialog.open)drawButton.focus({preventScroll:true});
 });
 
 function showPage() {
+  if(dialog.open)dialog.close();
+  window.scrollTo(0,0);
   const pages = ["draw", "library", "guide"];
   const hash = location.hash.slice(1);
   const selected = pages.includes(hash) ? hash : "draw";
@@ -684,9 +789,10 @@ function showPage() {
 }
 
 function restore() {
+  revision++;
+  busy=false;
   state = readState();
   count = state.result?.length ?? count;
-  syncControls();
   renderSpread();
 }
 
