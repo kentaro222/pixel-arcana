@@ -118,7 +118,7 @@ fieldset { min-inline-size: 0; padding: 0; margin: 0 0 18px; border: 0; }
 .result-keywords ol { margin: 4px 0 12px; padding-inline-start: 24px; color: var(--muted); }
 .result-keywords li + li { margin-top: 6px; }
 canvas { display: block; width: 76%; max-width: 116px; aspect-ratio: 1; height: auto; image-rendering: pixelated; }
-canvas.is-reversed { transform: rotate(180deg); }
+.card-face.is-reversed, .dialog-art canvas.is-reversed { transform: rotate(180deg); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 152px), 1fr)); gap: 16px; }
 .gallery canvas { width: 90%; max-width: 160px; }
 .gallery .card-name { font-size: .93rem; }
@@ -318,7 +318,7 @@ body:has(dialog[open]){overflow:hidden}
       </article>
       <article>
         <h2>逆位置</h2>
-        <p>絵が上下逆に出たカードを「逆位置」と呼びます。最初は正位置だけで引く設定です。「逆位置も含める」を選ぶと、各カードは半々の確率で正位置か逆位置になります。</p>
+        <p>カードが上下逆に出ることを「逆位置」と呼びます。絵柄もカード名も上下逆になります。最初は正位置だけで引く設定です。「逆位置も含める」を選ぶと、各カードは半々の確率で正位置か逆位置になります。</p>
         <div class="guide-card-row guide-example">
           <div data-guide-card="戦車" data-reversed></div>
           <p>さっきの転職の問いで<strong>戦車の逆位置</strong>を引いたとします。「焦り」という言葉から、応募先を急いで決めようとしていたことに気づきました。まずは、次の職場に望むことをひとつ書き出してみようかな。
@@ -656,7 +656,7 @@ dialog.addEventListener("click", event => {
 
 function cardFace(id, flipped) {
   const [name, english] = cards[id];
-  const card = make("button", "card card-face");
+  const card = make("button", flipped === true ? "card card-face is-reversed" : "card card-face");
   card.type = "button";
   const label = flipped === undefined ? name : name + "／" + direction(flipped);
   card.setAttribute("aria-label", roman[id] + " " + label + "の意味を見る");
@@ -664,7 +664,7 @@ function cardFace(id, flipped) {
   const names = make("span");
   names.append(make("span", "card-name", name), make("span", "card-en", english));
   names.style.display = "grid";
-  card.append(make("span", "card-no", roman[id]), artwork(id, flipped === true), names);
+  card.append(make("span", "card-no", roman[id]), artwork(id, false), names);
   card.addEventListener("click", () => openDetail(id, flipped));
   return card;
 }
